@@ -9,6 +9,11 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
+      - name: Set up Python
+        uses: actions/setup-python@v5
+
+        with:
+          python-version: "3.11"
 
       - name: Install workflow tools
         run: python -m pip install pyyaml
@@ -36,7 +41,7 @@ jobs:
           run_block = install_step.get('run', '')
           if 'pip install .' not in run_block:
               raise SystemExit('build workflow must install the project with pip install .')
-            if 'pip install -e' in run_block:
+          if 'pip install -e' in run_block:
               raise SystemExit('build workflow must not install the dependency manually')
           PY
 
@@ -62,6 +67,10 @@ jobs:
           exp_files = files(expected)
           assert [p.relative_to(output) for p in out_files] == [p.relative_to(expected) for p in exp_files]
           for generated in out_files:
-              ref = expected / generated.relative_to(output)
-              assert cmp(generated, ref, shallow=False)
+                        ref = expected / generated.relative_to(output)
+                        assert cmp(generated, ref, shallow=False)
           PY
+
+ 
+                          
+          
