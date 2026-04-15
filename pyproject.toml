@@ -15,7 +15,7 @@ dependencies = [
   "pygments>=2.17",
   "PyYAML>=6.0",
   "watchdog>=4.0",
-  "osmium @ git+https://github.com/vennelavarshini18/osmium.git@e2b1ad4",
+  "osmium @ git+https://github.com/vennelavarshini18/osmium.git@04797f24dbf7a954db050f901edf93b1450459a9",
 ]
 
 [project.scripts]
